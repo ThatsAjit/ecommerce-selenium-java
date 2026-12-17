@@ -27,6 +27,7 @@ public class ScenarioContext {
     private String catalogCardName;
     private String catalogCardPrice;
     private String lastAlert;
+    private String username;
     private String cartTotal;
 
     public WebDriver driver() {
@@ -88,6 +89,14 @@ public class ScenarioContext {
     public void rememberCatalogCard(String name, String price) {
         this.catalogCardName = name;
         this.catalogCardPrice = price;
+    }
+
+    public String username() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
     }
 
     public String lastAlert() {

@@ -17,7 +17,7 @@ Known app quirk: the store's Previous button is off by one (after Next then
 Previous the page starts at the second product, not the first), so the pagination
 scenario only asserts that Previous moves away from the second page.
 
-## Features and scenarios (14)
+## Features and scenarios (21)
 
 | Feature (tag) | Scenario |
 |---|---|
@@ -34,6 +34,13 @@ scenario only asserts that Previous moves away from the second page.
 | checkout (`@checkout`) | Place Order modal shows the cart total |
 | checkout | Completing the order form shows a purchase confirmation |
 | checkout | Purchase without name and card is rejected |
+| account (`@account`) | Signing up a new user shows a success alert |
+| account | Signing up with a username that is taken is rejected |
+| account | Logging in greets the user and offers Log out |
+| account | Logging in with the wrong password is rejected |
+| account | Logging in as an unknown user is rejected |
+| account | Logging out brings back the Log in link |
+| account | The contact form thanks the sender |
 
 ## Running
 
@@ -82,6 +89,6 @@ src/test/java/com/ecommerce/bdd/
   context/ScenarioContext.java      state shared between steps
   steps/                            CatalogSteps, ProductSteps, CartSteps, CheckoutSteps
 src/test/resources/
-  features/                         catalog, product, cart, checkout .feature files
+  features/                         catalog, product, cart, checkout, account .feature files
   config.properties
 ```
