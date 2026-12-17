@@ -1,6 +1,7 @@
 package com.ecommerce.pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
@@ -34,6 +35,7 @@ public class AccountBar extends BasePage {
 
     /** Opens the Sign up modal, submits the form and returns the alert text. The modal closes itself on success. */
     public String signUp(String username, String password) {
+        waitForNoOpenModal();
         click(SIGN_UP_LINK);
         waitForVisible(SIGN_UP_MODAL);
         type(SIGN_UP_USERNAME, username);
@@ -51,6 +53,7 @@ public class AccountBar extends BasePage {
      * link; a failure raises an alert, whose text is returned (empty string on success).
      */
     public String logIn(String username, String password) {
+        waitForNoOpenModal();
         click(LOG_IN_LINK);
         waitForVisible(LOG_IN_MODAL);
         type(LOG_IN_USERNAME, username);
@@ -92,6 +95,14 @@ public class AccountBar extends BasePage {
 
     public boolean isLogInShown() {
         return waitForVisible(LOG_IN_LINK).isDisplayed();
+    }
+
+    /**
+     * Bootstrap ignores a "show" while the previous modal is still fading out, and the alert that follows a
+     * sign-up fires mid-transition. The body keeps "modal-open" until the fade has finished, so wait for that.
+     */
+    private void waitForNoOpenModal() {
+        waitUntil(d -> !((JavascriptExecutor) d).executeScript("return document.body.classList.contains('modal-open')").equals(Boolean.TRUE));
     }
 
     /** Closes a modal that stayed open after a failed submit, so the next navigation-bar click is not blocked by the backdrop. */
